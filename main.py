@@ -110,6 +110,8 @@ async def startup_event():
     
     # Start background scheduler
     from app.scheduler import start_scheduler
+import utils.transport
+import utils.session
     start_scheduler()
 
 # Include Routers
