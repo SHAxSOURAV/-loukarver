@@ -37,10 +37,6 @@ from app.services.relationships import relationship_service
 from app.core.config import settings
 from app.core.websocket import ws_manager
 
-import helpers.date_helper
-import helpers.file_helper
-import helpers.string_helper
-import helpers.validation_helper
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -115,8 +111,6 @@ async def startup_event():
     
     # Start background scheduler
     from app.scheduler import start_scheduler
-import utils.transport
-import utils.session
     start_scheduler()
 
 # Include Routers
