@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: samesy-backend
+    container_name: relationship-wellness-backend
     restart: always
     ports:
       - "${APP_PORT:-8000}:${APP_PORT:-8000}"

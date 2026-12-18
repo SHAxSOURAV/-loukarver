@@ -2,7 +2,7 @@ from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "samesy"
+    PROJECT_NAME: str = "Relationship Wellness Platform"
     API_V1_STR: str = "/api"
     APP_HOST: str = "0.0.0.0"
     APP_PORT: int = 8000

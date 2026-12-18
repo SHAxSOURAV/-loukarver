@@ -1,4 +1,4 @@
-# Relationship Wellness Platform (`Samesy`)
+# Relationship Wellness Platform
 
 A full-stack couples & relationship wellness platform featuring check-ins, daily rituals, streaks, shared moods, watch parties, music, vibe checks, vibe cards, shared dates/milestones, maps, notifications, proposals, and real-time WebSocket communication.
 

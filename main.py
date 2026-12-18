@@ -165,7 +165,7 @@ async def invite_landing(invite_code: str):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Join {inviter_name} on Samesy</title>
+  <title>Join {inviter_name} on Relationship Wellness Platform</title>
   <style>
     body {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -249,18 +249,18 @@ async def invite_landing(invite_code: str):
 </head>
 <body>
   <div class="card">
-    <div class="logo">Samesy.</div>
+    <div class="logo">Relationship Wellness Platform</div>
     <div class="subtitle">{inviter_name} invited you to a Vibe Check!</div>
     <div class="code-box" id="invite-code">{clean_code}</div>
-    <a href="samesy://invite/{clean_code}" class="btn">Open in Samesy App</a>
+    <a href="relationship-wellness://invite/{clean_code}" class="btn">Open in Relationship Wellness Platform</a>
     <button onclick="copyCode()" id="copy-btn" class="btn btn-secondary">Copy Invite Code</button>
     <div class="footer-note">
-      If the app doesn't open automatically, launch <strong>Samesy</strong> and paste this invite code during setup.
+      If the app doesn't open automatically, launch <strong>Relationship Wellness Platform</strong> and paste this invite code during setup.
     </div>
   </div>
   <script>
     try {{
-      window.location.href = "samesy://invite/{clean_code}";
+      window.location.href = "relationship-wellness://invite/{clean_code}";
     }} catch (e) {{}}
     function copyCode() {{
       const code = "{clean_code}";

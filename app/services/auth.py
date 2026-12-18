@@ -63,7 +63,7 @@ def decode_token(token: str, secret: Optional[str] = None) -> Optional[dict]:
     except jwt.PyJWTError:
         return None
 
-def send_otp_email(to_email: str, otp: str, subject: str = "Verify your email - Samesy") -> bool:
+def send_otp_email(to_email: str, otp: str, subject: str = "Verify your email - Relationship Wellness Platform") -> bool:
     if not settings.SMTP_HOST or not settings.SMTP_USER or not settings.SMTP_PASSWORD:
         print(f"[SMTP Warning] Credentials missing in .env, skipping email to {to_email}. OTP is {otp}")
         return False
@@ -71,17 +71,17 @@ def send_otp_email(to_email: str, otp: str, subject: str = "Verify your email - 
     try:
         msg = MIMEMultipart("alternative")
         from_address = settings.FROM_EMAIL or settings.SMTP_USER
-        msg["From"] = f"Samesy <{from_address}>"
+        msg["From"] = f"Relationship Wellness Platform <{from_address}>"
         msg["To"] = to_email
         msg["Subject"] = subject
         msg["Date"] = formatdate(localtime=True)
         domain = from_address.split("@")[-1] if "@" in from_address else "loukarver.com"
         msg["Message-ID"] = make_msgid(domain=domain)
-        msg["Reply-To"] = f"Samesy <{from_address}>"
+        msg["Reply-To"] = f"Relationship Wellness Platform <{from_address}>"
         msg["Auto-Submitted"] = "auto-generated"
         msg["X-Auto-Response-Suppress"] = "All"
         
-        plain_body = f"""Welcome to Samesy. Here is your key to get in.
+        plain_body = f"""Welcome to Relationship Wellness Platform Here is your key to get in.
         
 Your One-Time Password (OTP) is: {otp}
 
@@ -95,12 +95,12 @@ If you didn't request this, you can safely ignore this email.
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samesy Security Code</title>
+    <title>Relationship Wellness Platform Security Code</title>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #EFE7DD; padding: 40px 20px; color: #1A1614; margin: 0;">
     <div style="max-width: 500px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; padding: 40px; box-shadow: 0 10px 25px rgba(26, 22, 20, 0.05); border: 1px solid #C9BDA5;">
-        <h1 style="font-family: Georgia, serif; color: #B8553E; text-align: center; margin-bottom: 8px; font-size: 32px; font-weight: 600; letter-spacing: -0.5px;">Samesy.</h1>
-        <p style="font-family: Georgia, serif; font-style: italic; text-align: center; color: #8A7E6C; margin-top: 0; margin-bottom: 32px; font-size: 16px;">Welcome to Samesy. Here is your key to get in.</p>
+        <h1 style="font-family: Georgia, serif; color: #B8553E; text-align: center; margin-bottom: 8px; font-size: 32px; font-weight: 600; letter-spacing: -0.5px;">Relationship Wellness Platform</h1>
+        <p style="font-family: Georgia, serif; font-style: italic; text-align: center; color: #8A7E6C; margin-top: 0; margin-bottom: 32px; font-size: 16px;">Welcome to Relationship Wellness Platform Here is your key to get in.</p>
         
         <div style="font-size: 36px; font-weight: 600; text-align: center; margin: 30px 0; letter-spacing: 8px; color: #1A1614; background: #EFE7DD; padding: 24px; border-radius: 12px; border: 1px dashed #B8553E;">
             {otp}
@@ -164,7 +164,7 @@ class AuthService:
                 )
                 existing.update(update_fields)
                 existing["id"] = str(existing["_id"])
-                send_otp_email(email, otp, subject="Verify your email - Samesy")
+                send_otp_email(email, otp, subject="Verify your email - Relationship Wellness Platform")
                 return existing
 
             if existing.get("is_verified"):
@@ -180,7 +180,7 @@ class AuthService:
                 }}
             )
             existing["id"] = str(existing["_id"])
-            send_otp_email(email, otp, subject="Verify your email - Samesy")
+            send_otp_email(email, otp, subject="Verify your email - Relationship Wellness Platform")
             return existing
             
         # Generate unique secret key for relationship
@@ -223,7 +223,7 @@ class AuthService:
             print(f"Error sending admin notification: {e}")
         
         # Deliver SMTP verification email
-        send_otp_email(email, otp, subject="Verify your email - Samesy")
+        send_otp_email(email, otp, subject="Verify your email - Relationship Wellness Platform")
         
         return new_user
 
@@ -275,7 +275,7 @@ class AuthService:
         )
         
         # Resend SMTP email
-        send_otp_email(email, otp, subject="Resend verification email - Samesy")
+        send_otp_email(email, otp, subject="Resend verification email - Relationship Wellness Platform")
         return True
 
     async def signin(self, payload: SigninRequest) -> Dict[str, Any]:
@@ -339,7 +339,7 @@ class AuthService:
                 )
                 existing.update(update_fields)
                 existing["id"] = str(existing["_id"])
-                send_otp_email(email, otp, subject="Verify your admin email - Samesy")
+                send_otp_email(email, otp, subject="Verify your admin email - Relationship Wellness Platform")
                 return existing
 
             if existing.get("is_verified"):
@@ -355,7 +355,7 @@ class AuthService:
                 }}
             )
             existing["id"] = str(existing["_id"])
-            send_otp_email(email, otp, subject="Verify your admin email - Samesy")
+            send_otp_email(email, otp, subject="Verify your admin email - Relationship Wellness Platform")
             return existing
             
         secret_key = await relationship_service.generate_unique_secret_key()
@@ -378,7 +378,7 @@ class AuthService:
         result = await self.collection.insert_one(new_admin)
         new_admin["id"] = str(result.inserted_id)
         
-        send_otp_email(email, otp, subject="Verify your admin email - Samesy")
+        send_otp_email(email, otp, subject="Verify your admin email - Relationship Wellness Platform")
         return new_admin
 
     async def admin_signin(self, payload: SigninRequest) -> Dict[str, Any]:
@@ -531,7 +531,7 @@ class AuthService:
         )
         
         # Deliver password reset OTP email
-        send_otp_email(email, otp, subject="Password Reset Request - Samesy")
+        send_otp_email(email, otp, subject="Password Reset Request - Relationship Wellness Platform")
         return True
 
     async def reset_password(self, payload: ResetPasswordRequest) -> bool:
